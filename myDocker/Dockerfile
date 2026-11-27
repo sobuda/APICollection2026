@@ -9,15 +9,15 @@ WORKDIR /app
 RUN npm install -g newman
 
 #Install Newman html report
-RUN npm install -g newman-reporter-html
+RUN npm install -g newman-reporter-html newman-reporter-htmlextra
 
-#Install Newman Reporter HTMLExtra
-RUN npm install -g newman-reporter-htmlextra
-
+#Create results directory
+RUN mkdir -p /app/results
 
 # Copy your Postman collection and environment files to the working directory
-COPY GoRestAPIWorkflowColl.json .
+COPY DataDrivenAPIs.postman_collection .
 COPY GoRestEnv.json .
+COPY users.csv .
 
 # Set the command to run Newman and execute your Postman collection
-CMD ["newman", "run", "GoRestAPIWorkflowColl.json", "-e", "GoRestEnv.json", "-r", "cli,json,html,htmlextra"]
+CMD ["newman", "run", "DataDrivenAPIs.postman_collection", "-e", "GoRestEnv.json", "-d", "users.csv", "-r", "cli,json,html,htmlextra"]
