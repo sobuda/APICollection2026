@@ -15,9 +15,9 @@ RUN npm install -g newman-reporter-html newman-reporter-htmlextra
 RUN mkdir -p /app/results
 
 # Copy your Postman collection and environment files to the working directory
-COPY DataDrivenAPIs.postman_collection .
+COPY DataDrivenAPIs.postman_collection.json .
 COPY GoRestEnv.json .
 COPY users.csv .
 
 # Set the command to run Newman and execute your Postman collection
-CMD ["newman", "run", "DataDrivenAPIs.postman_collection", "-e", "GoRestEnv.json", "-d", "users.csv", "-r", "cli,json,html,htmlextra"]
+CMD ["newman", "run", "DataDrivenAPIs.postman_collection.json", "-e", "GoRestEnv.json", "-d", "users.csv", "-r", "cli,json,html,htmlextra", "--reporter-htmlextra-export","/app/results/datadriven.html"]
