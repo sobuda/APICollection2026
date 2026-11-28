@@ -14,12 +14,6 @@ pipeline {
             }
         }
 
-        stage('Checkout') {
-            steps {
-                git url: 'https://github.com/sobuda/APICollection2026'
-            }
-        }
-
         stage('Pull Docker Image') {
             steps {
                 sh 'docker pull sowmyabu/datadrivenapi:1.0'
