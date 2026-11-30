@@ -20,4 +20,4 @@ COPY GoRestEnv.json .
 COPY users.csv .
 
 # Set the command to run Newman and execute your Postman collection
-CMD ["newman", "run", "DataDrivenAPIs.postman_collection.json", "-e", "GoRestEnv.json", "-d", "users.csv", "-r", "cli,json,html,htmlextra", "--reporter-htmlextra-export","/app/results/datadriven.html"]
+CMD ["newman", "run", "DataDrivenAPIs.postman_collection.json", "-e", "GoRestEnv.json", "-d", "users.csv", "-r", "cli,htmlextra", "--reporter-htmlextra-export","/app/results/datadriven.html"]
